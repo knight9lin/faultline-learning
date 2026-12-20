@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FaultLine — Cognitive-Conflict Interactive CS Lab</title>
+  <meta name="description" content="Break the Illusion of Competence. Predict, run live system simulations, inspect internal state, and prove conceptual transfer across IEEE-754, Git DAG, JS Event Loop, and SQL B-Trees.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">FL</span>
+        <div>
+          <div class="brand-title">FaultLine</div>
+          <div class="brand-sub">Predict · Break · Inspect · Transfer</div>
+        </div>
+      </div>
+      <div class="top-metrics" id="topMetrics">
+        <div class="metric-pill">
+          <span class="m-lbl">Labs</span>
+          <span class="m-val" id="mLabs">0 / 4</span>
+        </div>
+        <div class="metric-pill">
+          <span class="m-lbl">Calibration Gap</span>
+          <span class="m-val" id="mGap">—</span>
+        </div>
+        <div class="metric-pill">
+          <span class="m-lbl">Transfer</span>
+          <span class="m-val" id="mTransfer">0 / 4</span>
+        </div>
+        <button class="btn btn-outline" id="openAnalyticsBtn" type="button">Evidence Report</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">ConstructEd 2026 · Deep Understanding Engine</div>
+        <h1>Stop Memorizing Right Answers.<br>Break Your Mental Model First.</h1>
+        <p class="lead">
+          AI tutors give instant answers that create the <strong>Illusion of Competence</strong>.
+          FaultLine uses <strong>Predict-Observe-Explain</strong> cognitive conflict: lock your prediction and confidence first, then watch the real underlying machine execute step by step.
+        </p>
+      </div>
+      <div class="hero-loop" aria-label="4-step learning loop">
+        <div class="loop-step"><span class="step-num">1</span><strong>Predict</strong><small>Commit answer + confidence</small></div>
+        <div class="loop-arrow" aria-hidden="true">→</div>
+        <div class="loop-step"><span class="step-num">2</span><strong>Break</strong><small>Surface hidden misconception</small></div>
+        <div class="loop-arrow" aria-hidden="true">→</div>
+        <div class="loop-step"><span class="step-num">3</span><strong>Inspect</strong><small>Manipulate live engine state</small></div>
+        <div class="loop-arrow" aria-hidden="true">→</div>
+        <div class="loop-step"><span class="step-num">4</span><strong>Transfer</strong><small>Prove repair on new case</small></div>
+      </div>
+    </section>
+
+    <nav class="lab-tabs" id="labTabs" aria-label="Interactive Labs"></nav>
+
+    <section class="workspace" id="labWorkspace">
+      <aside class="panel panel-left">
+        <div class="panel-header">
+          <span class="lab-badge" id="labTag">Binary Arithmetic</span>
+          <span class="status-chip" id="labStatus">Step 1: Predict</span>
+        </div>
+        <h2 id="labTitle">Loading lab...</h2>
+        <p class="barrier-note" id="labBarrier"></p>
+
+        <div class="stage-box" id="predictBox">
+          <div class="stage-label">Step 1 · Commit Prediction Before Inspecting</div>
+          <p class="prompt-text" id="predictPrompt"></p>
+          <div class="options-list" id="predictOptions"></div>
+
+          <div class="confidence-wrap">
+            <div class="conf-head">
+              <label for="confidenceSlider">How sure are you?</label>
+              <strong id="confidenceVal">75% — Fairly Sure</strong>
+            </div>
+            <input type="range" id="confidenceSlider" min="20" max="100" step="5" value="75">
+            <div class="conf-ticks">
+              <span>20% Guess</span>
+              <span>60% Unsure</span>
+              <span>100% Certain</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary full-width" id="lockPredictBtn" type="button" disabled>
+            Lock Prediction &amp; Unlock Live Engine
+          </button>
+        </div>
+
+        <div class="feedback-box hidden" id="feedbackBox"></div>
+
+        <div class="stage-box hidden" id="transferBox">
+          <div class="stage-label">Step 4 · Isomorphic Transfer Check</div>
+          <p class="prompt-text" id="transferPrompt"></p>
+          <div class="options-list" id="transferOptions"></div>
+          <div class="transfer-result hidden" id="transferResult"></div>
+        </div>
+      </aside>
+
+      <section class="panel panel-right">
+        <div class="panel-header">
+          <div>
+            <span class="stage-label" style="margin:0;">Step 3 · Interactive Machine Inspector</span>
+            <h3 id="simHeading" style="margin-top:2px;">Live Engine Sandbox</h3>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="peekToggleBtn" type="button" title="Jump directly to sandbox for demo evaluation">
+            Judge Quick-Unlock
+          </button>
+        </div>
+
+        <div class="sim-lock-banner" id="simLockBanner">
+          <div class="lock-icon" aria-hidden="true">🔒</div>
+          <div>
+            <strong>Sandbox Locked Until You Predict</strong>
+            <p>Cognitive research shows committing a prediction first doubles conceptual retention. Choose an option on the left (or click <em>Judge Quick-Unlock</em> to inspect immediately).</p>
+          </div>
+        </div>
+
+        <div class="sim-stage" id="simStage"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="modal" id="analyticsModal">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:2px;">Learning Evidence &amp; Calibration Analytics</div>
+        <h3>Illusion of Competence Diagnostic Report</h3>
+      </div>
+      <button class="btn btn-ghost" id="closeAnalyticsBtn" type="button">Close</button>
+    </div>
+    <div class="modal-body" id="analyticsBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" id="exportJsonBtn" type="button">Export JSON Evidence</button>
+      <button class="btn btn-outline" id="exportCsvBtn" type="button">Export CSV Summary</button>
+      <button class="btn btn-ghost" id="resetProgressBtn" type="button">Reset Session</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <span><strong>FaultLine</strong> · Built for ConstructEd 2026 · 100% client-side deterministic engines (IEEE-754, Git DAG, JS Event Loop, SQL B-Tree) · Zero tracking, local evidence export</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

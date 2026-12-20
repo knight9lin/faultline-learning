@@ -1,0 +1,10 @@
+{
+  "name": "faultline-learning",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "FaultLine — Cognitive-Conflict Interactive CS Lab (ConstructEd 2026)",
+  "scripts": {
+    "test": "node --test tests/engines.test.mjs"
+  },
+  "license": "MIT"
+}

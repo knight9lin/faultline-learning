@@ -538,11 +538,18 @@ function renderAnalyticsModal() {
     <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
       <strong>How educators use this evidence:</strong> A positive Overconfidence Gap (+%) quantifies the <em>Illusion of Competence</em> — where learners are highly confident in a broken mental model before inspecting the live machine. Passing Step 4 (Isomorphic Transfer: <strong>${m.transferPassCount}/${m.transferAttempted}</strong>) verifies conceptual repair rather than answer memorization.
     </p>
-    <div class="stage-box" style="margin-bottom:0;">
+    <div class="stage-box" style="margin-bottom:12px;">
       <div class="stage-label">Diagnosed Misconceptions Log</div>
       ${m.misconceptionsCaught.length
         ? m.misconceptionsCaught.map(x => `<div class="reflog-row"><span class="reflog-hash">${escapeHtml(x.labId.toUpperCase())}</span><span>${escapeHtml(x.misconception)} (${x.confidence}% conf)</span><span style="margin-left:auto;color:${x.repaired ? 'var(--emerald)' : 'var(--amber)'};font-weight:800;">${x.repaired ? 'REPAIRED ✓' : 'IN PROGRESS'}</span></div>`).join('')
         : '<p style="font-size:13px;color:var(--muted);">Complete at least one lab prediction to populate calibration &amp; misconception diagnostics.</p>'}
+    </div>
+    <div class="stage-box" style="margin-bottom:0;background:var(--indigo-soft);border-color:rgba(55,48,163,0.25);">
+      <div class="stage-label" style="color:var(--indigo);">Planned Classroom A/B Evaluation Protocol (N = 60 CS1/CS2)</div>
+      <p style="font-size:12.5px;color:var(--ink);line-height:1.45;">
+        <strong>Treatment (FaultLine POE Gate) vs. Control (Un-gated Sandbox):</strong>
+        Measured on (1) immediate isomorphic transfer accuracy, (2) 7-day delayed retention, and (3) Brier calibration score improvement (<code>mean((confidence - outcome)^2)</code>). Use Export CSV/JSON below to ingest classroom cohorts directly into R, Python, or Excel.
+      </p>
     </div>
   `;
 }

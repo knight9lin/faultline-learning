@@ -1,13 +1,15 @@
 # ConstructEd 2026 — Devpost Submission Copy (`FaultLine`)
 
 - **Hackathon URL**: https://constructed-2026.devpost.com/
-- **Deadline**: December 28, 2026 (9:45 PM PST)
+- **Deadline**: December 28, 2026 11:45 PM CST (`2026-12-29 13:45 GMT+8` 北京时间)
+- **Official Rules Verified**: AI coding assistants explicitly permitted & encouraged (disclosing AI does not hurt scoring); demo video is optional (only write-up is strictly mandatory, though a 90-second screen recording strongly boosts judging score).
 - **Prize Pool**: $500 Cash ($250 1st / $150 2nd / $100 3rd)
 - **Project Name**: `FaultLine`
 - **Tagline (<= 60 chars)**: `Break broken CS mental models via Predict-Inspect-Transfer.`
 - **Live Demo URL**: `https://knight9lin.github.io/faultline-learning/`
 - **GitHub Repo URL**: `https://github.com/knight9lin/faultline-learning`
 - **Built With Tags**: `javascript`, `html5`, `css3`, `svg`, `education`, `computer-science`, `nodejs`
+- **Pre-Recorded 96s 1080p HD Demo Video (Ready for YouTube Upload)**: `f:\恰大米\usd-100-sprint\constructed-2026-faultline\FaultLine_ConstructEd2026_Demo.mp4` (`1920x1080`, `30 fps`, `H.264`, `3.77 MB` — drag directly into YouTube Studio as Public/Unlisted, no manual screen recording needed!)
 
 ---
 
